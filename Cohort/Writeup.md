@@ -52,4 +52,18 @@ As a wise man once said: "It's time to brute-force!"
 
 So trying around a bit, we find out that `http://0` works. Let's try and find out if any files can be accessed...
 
+We can access files such as these: `http://0/assets/app.js`
+
+
+## Getting user flag 
+
+Requesting with status gives us this:
+
+```
+{"service":"cohort-edge","status":"ok","generated_by":"nginx","upstreams":[{"name":"marketing","host":"cohort.htb","root":"/var/www/cohort"},{"name":"insights-api","host":"cohort.htb","path":"/api/","target":"127.0.0.1:5000"},{"name":"notebooks","host":"nb-1be3782a8afd3ad5.cohort.htb","target":"127.0.0.1:8888","note":"internal analyst workspace, not for external use"}]}
+
+```
+-> Notebook service running on 8888
+
+After a request to `http://0:8888`, we discover its marimo and it is behind an auth wall.
 
